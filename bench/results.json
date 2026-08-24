@@ -1,0 +1,166 @@
+{
+  "keys": 50000,
+  "python": "3.10.11",
+  "platform": "win32",
+  "read_amplification": {
+    "tables_before_compaction": 25,
+    "tables_after_compaction": 3,
+    "live_entries": 50000
+  },
+  "measurements": [
+    {
+      "workload": "write (sync=always)",
+      "operations": 50000,
+      "seconds": 23.5788,
+      "ops_per_sec": 2120.5,
+      "mean_ms": 0.47,
+      "p50_ms": 0.4565,
+      "p95_ms": 0.5798,
+      "p99_ms": 0.6981,
+      "note": "single-key autocommit"
+    },
+    {
+      "workload": "write (sync=interval)",
+      "operations": 50000,
+      "seconds": 0.6163,
+      "ops_per_sec": 81125.4,
+      "mean_ms": 0.0121,
+      "p50_ms": 0.0079,
+      "p95_ms": 0.0137,
+      "p99_ms": 0.0382,
+      "note": "single-key autocommit"
+    },
+    {
+      "workload": "write (sync=never)",
+      "operations": 50000,
+      "seconds": 0.6452,
+      "ops_per_sec": 77501.2,
+      "mean_ms": 0.0126,
+      "p50_ms": 0.0079,
+      "p95_ms": 0.0163,
+      "p99_ms": 0.0543,
+      "note": "single-key autocommit"
+    },
+    {
+      "workload": "write (batched x100, sync=always)",
+      "operations": 50000,
+      "seconds": 0.6514,
+      "ops_per_sec": 76762.5,
+      "mean_ms": 0.013,
+      "p50_ms": 0.0118,
+      "p95_ms": 0.0199,
+      "p99_ms": 0.0243,
+      "note": "one WAL frame and one fsync per batch"
+    },
+    {
+      "workload": "point read (memtable)",
+      "operations": 20000,
+      "seconds": 0.1132,
+      "ops_per_sec": 176660.7,
+      "mean_ms": 0.0054,
+      "p50_ms": 0.0047,
+      "p95_ms": 0.0076,
+      "p99_ms": 0.0108,
+      "note": "served from the B+-tree in RAM"
+    },
+    {
+      "workload": "point read (L0, uncompacted)",
+      "operations": 20000,
+      "seconds": 1.2098,
+      "ops_per_sec": 16531.8,
+      "mean_ms": 0.0602,
+      "p50_ms": 0.0566,
+      "p95_ms": 0.1022,
+      "p99_ms": 0.1345,
+      "note": "worst case: 25 overlapping tables"
+    },
+    {
+      "workload": "range scan (100 keys, uncompacted)",
+      "operations": 1000,
+      "seconds": 0.9778,
+      "ops_per_sec": 1022.7,
+      "mean_ms": 0.9769,
+      "p50_ms": 0.9603,
+      "p95_ms": 1.2418,
+      "p99_ms": 1.4925,
+      "note": "one descent plus a sequential walk (102,268 keys/sec scanned)"
+    },
+    {
+      "workload": "point read (compacted)",
+      "operations": 20000,
+      "seconds": 0.8824,
+      "ops_per_sec": 22665.6,
+      "mean_ms": 0.0438,
+      "p50_ms": 0.041,
+      "p95_ms": 0.0782,
+      "p99_ms": 0.1062,
+      "note": "3 non-overlapping tables, bloom filter first"
+    },
+    {
+      "workload": "point read (absent key)",
+      "operations": 20000,
+      "seconds": 0.0548,
+      "ops_per_sec": 364724.6,
+      "mean_ms": 0.0025,
+      "p50_ms": 0.0023,
+      "p95_ms": 0.0037,
+      "p99_ms": 0.0043,
+      "note": "bloom filter should reject without touching data blocks"
+    },
+    {
+      "workload": "range scan (100 keys, compacted)",
+      "operations": 1000,
+      "seconds": 0.4164,
+      "ops_per_sec": 2401.6,
+      "mean_ms": 0.4158,
+      "p50_ms": 0.3888,
+      "p95_ms": 0.5842,
+      "p99_ms": 0.6902,
+      "note": "one descent plus a sequential walk (240,155 keys/sec scanned)"
+    },
+    {
+      "workload": "read-modify-write txn",
+      "operations": 1000,
+      "seconds": 0.1106,
+      "ops_per_sec": 9039.7,
+      "mean_ms": 0.1103,
+      "p50_ms": 0.1054,
+      "p95_ms": 0.1885,
+      "p99_ms": 0.2248,
+      "note": "snapshot isolation, conflict detection on"
+    },
+    {
+      "workload": "recovery (50000 keys from WAL)",
+      "operations": 1,
+      "seconds": 0.1661,
+      "ops_per_sec": 6.0,
+      "mean_ms": 166.1174,
+      "p50_ms": 166.1174,
+      "p95_ms": 166.1174,
+      "p99_ms": 166.1174,
+      "note": "50 batches / 50000 entries replayed, 300,992 entries/sec"
+    },
+    {
+      "workload": "B+-tree insert",
+      "operations": 50000,
+      "seconds": 0.058,
+      "ops_per_sec": 862594.0,
+      "mean_ms": 0.001,
+      "p50_ms": 0.0008,
+      "p95_ms": 0.0015,
+      "p99_ms": 0.0023,
+      "note": "order 64, height 1 at 50000 keys"
+    },
+    {
+      "workload": "B+-tree lookup",
+      "operations": 50000,
+      "seconds": 0.0328,
+      "ops_per_sec": 1523656.3,
+      "mean_ms": 0.0005,
+      "p50_ms": 0.0004,
+      "p95_ms": 0.0008,
+      "p99_ms": 0.0009,
+      "note": "height 3"
+    }
+  ]
+}
