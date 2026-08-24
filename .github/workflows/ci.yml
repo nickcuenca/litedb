@@ -1,0 +1,39 @@
+name: tests
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    # The suite needs no third-party packages, so it runs everywhere the
+    # standard library does. Both platforms matter: file deletion and process
+    # termination behave differently on Windows, and the crash tests lean on both.
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run the test suite
+        run: python tests/run_tests.py -v
+
+      - name: Smoke-test the benchmark
+        run: python bench/benchmark.py --n 2000 --samples 1000
+
+      - name: Smoke-test the CLI
+        shell: bash
+        run: |
+          python -m litedb ci-db 'SET user:1 = {"name": "ci"}'
+          python -m litedb ci-db 'GET user:1'
+          python -m litedb ci-db --stats
